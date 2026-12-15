@@ -25,15 +25,21 @@ static const WCHAR ALPHANUMERIC_GLYPHS[] =
     L"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     L"abcdefghijklmnopqrstuvwxyz"
     L"0123456789";
+static const WCHAR HANGUL_GLYPHS[] =
+    L"가나다라마바사아자차카타파하"
+    L"한국어한글안녕하세요";
 static const WCHAR GLYPHS[] =
     L"ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ"
     L"ﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝｰﾞﾟ"
     L"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     L"abcdefghijklmnopqrstuvwxyz"
-    L"0123456789";
+    L"0123456789"
+    L"가나다라마바사아자차카타파하"
+    L"한국어한글안녕하세요";
 #define GLYPH_COUNT ((int)(sizeof(GLYPHS) / sizeof(GLYPHS[0]) - 1))
 #define KATAKANA_COUNT ((int)(sizeof(KATAKANA_GLYPHS) / sizeof(KATAKANA_GLYPHS[0]) - 1))
 #define ALPHANUMERIC_COUNT ((int)(sizeof(ALPHANUMERIC_GLYPHS) / sizeof(ALPHANUMERIC_GLYPHS[0]) - 1))
+#define HANGUL_COUNT ((int)(sizeof(HANGUL_GLYPHS) / sizeof(HANGUL_GLYPHS[0]) - 1))
 
 typedef struct RainColumn {
     int head;
@@ -76,7 +82,10 @@ static uint8_t random_glyph(void)
     if (random_value() % 5 == 0)
         return (uint8_t)(KATAKANA_COUNT +
                          random_value() % ALPHANUMERIC_COUNT);
-    return (uint8_t)(random_value() % KATAKANA_COUNT);
+    if (random_value() % 2 == 0)
+        return (uint8_t)(random_value() % KATAKANA_COUNT);
+    return (uint8_t)(KATAKANA_COUNT + ALPHANUMERIC_COUNT +
+                     random_value() % HANGUL_COUNT);
 }
 
 static void release_resources(void)
