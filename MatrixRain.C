@@ -18,6 +18,13 @@
 #define FRAME_INTERVAL_MS 16
 #define MOUSE_STARTUP_GRACE_MS 2000
 
+static const WCHAR KATAKANA_GLYPHS[] =
+    L"ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ"
+    L"ﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝｰﾞﾟ";
+static const WCHAR ALPHANUMERIC_GLYPHS[] =
+    L"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    L"abcdefghijklmnopqrstuvwxyz"
+    L"0123456789";
 static const WCHAR GLYPHS[] =
     L"ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ"
     L"ﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝｰﾞﾟ"
@@ -25,6 +32,8 @@ static const WCHAR GLYPHS[] =
     L"abcdefghijklmnopqrstuvwxyz"
     L"0123456789";
 #define GLYPH_COUNT ((int)(sizeof(GLYPHS) / sizeof(GLYPHS[0]) - 1))
+#define KATAKANA_COUNT ((int)(sizeof(KATAKANA_GLYPHS) / sizeof(KATAKANA_GLYPHS[0]) - 1))
+#define ALPHANUMERIC_COUNT ((int)(sizeof(ALPHANUMERIC_GLYPHS) / sizeof(ALPHANUMERIC_GLYPHS[0]) - 1))
 
 typedef struct RainColumn {
     int head;
@@ -60,6 +69,14 @@ static uint32_t random_value(void)
     value ^= value << 5;
     g_random_state = value;
     return value;
+}
+
+static uint8_t random_glyph(void)
+{
+    if (random_value() % 5 == 0)
+        return (uint8_t)(KATAKANA_COUNT +
+                         random_value() % ALPHANUMERIC_COUNT);
+    return (uint8_t)(random_value() % KATAKANA_COUNT);
 }
 
 static void release_resources(void)
@@ -211,7 +228,7 @@ static BOOL create_resources(HWND window)
         goto failed;
 
     for (symbol_index = 0; symbol_index < symbol_count; ++symbol_index)
-        g_symbols[symbol_index] = (uint8_t)(random_value() % GLYPH_COUNT);
+        g_symbols[symbol_index] = random_glyph();
 
     for (i = 0; i < GLYPH_COUNT; ++i) {
         for (y = 0; y < CELL_HEIGHT; ++y) {
@@ -323,8 +340,7 @@ static void render_frame(HWND window)
                 stream->glyph_tick = 0;
                 size_t symbol_index =
                     (size_t)column * g_rows + stream->head;
-                g_symbols[symbol_index] =
-                    (uint8_t)(random_value() % GLYPH_COUNT);
+                g_symbols[symbol_index] = random_glyph();
             }
         }
 
