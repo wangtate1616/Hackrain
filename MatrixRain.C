@@ -6,8 +6,8 @@
 #include <string.h>
 #include <wchar.h>
 
-#define FONT_GLYPH_WIDTH 8
-#define FONT_GLYPH_HEIGHT 15
+#define FONT_GLYPH_WIDTH 10
+#define FONT_GLYPH_HEIGHT 19
 #define CELL_WIDTH 16
 #define CELL_HEIGHT 20
 #define RAIN_SPACING 10
