@@ -20,7 +20,10 @@
 
 static const WCHAR GLYPHS[] =
     L"ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ"
-    L"ﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝｰMATRIX01";
+    L"ﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝｰﾞﾟ"
+    L"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    L"abcdefghijklmnopqrstuvwxyz"
+    L"0123456789";
 #define GLYPH_COUNT ((int)(sizeof(GLYPHS) / sizeof(GLYPHS[0]) - 1))
 
 typedef struct RainColumn {
