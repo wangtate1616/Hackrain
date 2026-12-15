@@ -23,8 +23,7 @@ static const WCHAR KATAKANA_GLYPHS[] =
     L"ﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝｰﾞﾟ";
 static const WCHAR ALPHANUMERIC_GLYPHS[] =
     L"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    L"abcdefghijklmnopqrstuvwxyz"
-    L"0123456789";
+    L"abcdefghijklmnopqrstuvwxyz";
 static const WCHAR HANGUL_GLYPHS[] =
     L"가나다라마바사아자차카타파하"
     L"한국어한글안녕하세요";
@@ -33,7 +32,6 @@ static const WCHAR GLYPHS[] =
     L"ﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝｰﾞﾟ"
     L"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     L"abcdefghijklmnopqrstuvwxyz"
-    L"0123456789"
     L"가나다라마바사아자차카타파하"
     L"한국어한글안녕하세요";
 #define GLYPH_COUNT ((int)(sizeof(GLYPHS) / sizeof(GLYPHS[0]) - 1))
